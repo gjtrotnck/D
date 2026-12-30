@@ -1,4 +1,3 @@
-import React from 'react';
 import { ASSETS, EdelhafenDistrict } from '../data/loreData';
 
 export function ImperialSeal({
