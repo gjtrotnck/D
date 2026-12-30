@@ -1,0 +1,6 @@
+{
+  "name": "발레시아 제국 연대기",
+  "description": "제국력 364년, 발레시아 제국과 발트하임 제국의 공식 마법 법전, 제국 관보, 인물 신원 문서 및 수도 에델하펜 지도를 담은 로맨스 판타지 세계관 기록보관소입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

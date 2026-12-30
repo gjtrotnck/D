@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Noto Serif KR", "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
+  --font-sans: "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-parchment: #F7F3EC;
+  --color-parchment-deep: #EFE9DE;
+  --color-paper: #FCF9F4;
+  --color-ink: #1C1815;
+  --color-ink-muted: #5A5148;
+  --color-rule: #D7CEBE;
+  --color-rule-strong: #B5A892;
+  --color-imperial: #7A1E24;
+  --color-imperial-dark: #581318;
+  --color-gilt: #8A6B3C;
+  --color-slate-empire: #24303C;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--color-parchment);
+  color: var(--color-ink);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-display-latin {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle 19th-century archival double-frame border */
+.archive-frame {
+  position: relative;
+  border: 1px solid #C9BDA8;
+  background-color: #FCF9F4;
+}
+
+.archive-frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #E3DACB;
+  pointer-events: none;
+}
+
+/* Newspaper fine paper rule texture */
+.gazette-column-rule {
+  column-gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .gazette-grid-divider > * + * {
+    border-left: 1px solid #D7CEBE;
+    padding-left: 2rem;
+  }
+}
+
+.drop-cap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 2.75rem;
+  line-height: 0.9;
+  font-weight: 600;
+  float: left;
+  margin-right: 0.55rem;
+  margin-top: 0.15rem;
+  color: #7A1E24;
+}
+
+.prose-justify {
+  text-align: justify;
+  word-break: break-word;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
