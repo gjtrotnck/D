@@ -1,13 +1,30 @@
 export const ASSETS = {
   heroPalace: '/src/assets/images/hero_valesia_palace_1798553295744.jpg',
   edelhafenMap: '/src/assets/images/edelhafen_map_v2_zoomed_1798564992650.jpg',
-  palace: '/src/assets/images/loc_imperial_palace_1798553297962.jpg',
-  mageTower: '/src/assets/images/loc_mage_tower_1798553298611.jpg',
-  waldheimCitadel: '/src/assets/images/loc_waldheim_citadel_1798553298756.jpg',
+  palace: '/assets/aistudio/______6a6a5530.png',
+  mageTower: '/assets/aistudio/______c8d2b598.png',
+  waldheimCitadel: '/assets/aistudio/________fe1bbc82.png',
   gazetteNorth: '/src/assets/images/gazette_north_incident_1798553298115.jpg',
   gazette362: '/src/assets/images/gazette_362_plate.jpg',
   gazette364: '/src/assets/images/gazette_364_plate.jpg',
   waxSealValesia: '/src/assets/images/wax_seal_valesia.png',
+  regionNorth: '/assets/aistudio/______bf1a90ff.png',
+  regionEast: '/assets/aistudio/______ee37108f.png',
+  regionSouth: '/assets/aistudio/______3a11a1e9.png',
+  districtSlums: '/assets/aistudio/_______e3b7c727.png',
+  districtCommercial: '/assets/aistudio/________6e8fb53a.png',
+  districtCathedral: '/assets/aistudio/______75485f31.png',
+  districtMonastery: '/assets/aistudio/_______229d4379.png',
+  districtResidential: '/assets/aistudio/________244a03c0.png',
+  charJohann: '/assets/aistudio/______cb41e7f5.png',
+  charEnoch: '/assets/aistudio/______f1cec461.png',
+  charEdwyn: '/assets/aistudio/_______38677cf8.png',
+  charFriedrich: '/assets/aistudio/_________af1f4c5d.png',
+  charBertha: '/assets/aistudio/_______ca584c95.png',
+  charDoher: '/assets/aistudio/_______0e0b19b7.png',
+  charMarcelle: '/assets/aistudio/_______679bbf0c.png',
+  charLaurelin: '/assets/aistudio/_______86c820bb.png',
+  charFenrir: '/assets/aistudio/_______b7e4a91b.png',
 } as const;
 
 export interface MagicClause {
@@ -195,6 +212,7 @@ export interface CharacterProfile {
   id: string;
   group: 'main' | 'supporting' | 'npc';
   profileSecret?: boolean;
+  defaultImage?: string;
   nameKo: string;
   nameEn: string;
   role: string;
@@ -238,6 +256,7 @@ export const CHARACTERS: CharacterProfile[] = [
   {
     id: 'johann',
     group: 'main',
+    defaultImage: ASSETS.charJohann,
     nameKo: '요한 폰 라인하르트',
     nameEn: 'Johann von Reinhard',
     role: '발레시아 제국 황태자',
@@ -333,6 +352,7 @@ export const CHARACTERS: CharacterProfile[] = [
     id: 'enoch',
     group: 'main',
     profileSecret: true,
+    defaultImage: ASSETS.charEnoch,
     nameKo: '에녹 펠로스',
     nameEn: 'Enoch Phelos',
     role: '사형수 및 도망자',
@@ -402,6 +422,7 @@ export const CHARACTERS: CharacterProfile[] = [
   {
     id: 'edwyn',
     group: 'supporting',
+    defaultImage: ASSETS.charEdwyn,
     nameKo: '에드윈 폰 라인하르트',
     nameEn: 'Edwyn von Reinhard',
     role: '발레시아 제2황자',
@@ -450,6 +471,7 @@ export const CHARACTERS: CharacterProfile[] = [
   {
     id: 'friedrich',
     group: 'supporting',
+    defaultImage: ASSETS.charFriedrich,
     nameKo: '프리드리히 델 발트하임',
     nameEn: 'Friedrich del Waldheim',
     role: '발트하임 제국 황제',
@@ -487,6 +509,7 @@ export const CHARACTERS: CharacterProfile[] = [
   {
     id: 'bertha',
     group: 'supporting',
+    defaultImage: ASSETS.charBertha,
     nameKo: '베르타',
     nameEn: 'Bertha',
     role: '황궁 시녀',
@@ -528,6 +551,7 @@ export const CHARACTERS: CharacterProfile[] = [
   {
     id: 'doher',
     group: 'npc',
+    defaultImage: ASSETS.charDoher,
     nameKo: '도헤르',
     nameEn: 'Doher',
     role: '발레시아 현 황제',
@@ -561,6 +585,7 @@ export const CHARACTERS: CharacterProfile[] = [
   {
     id: 'marcelle',
     group: 'npc',
+    defaultImage: ASSETS.charMarcelle,
     nameKo: '마르셀',
     nameEn: 'Marcelle',
     role: '발레시아 현 황후',
@@ -590,6 +615,7 @@ export const CHARACTERS: CharacterProfile[] = [
   {
     id: 'laurelin',
     group: 'npc',
+    defaultImage: ASSETS.charLaurelin,
     nameKo: '로헬린',
     nameEn: 'Laurelin',
     role: '당신의 어머니',
@@ -626,6 +652,7 @@ export const CHARACTERS: CharacterProfile[] = [
   {
     id: 'fenrir',
     group: 'npc',
+    defaultImage: ASSETS.charFenrir,
     nameKo: '펜리르',
     nameEn: 'Fenrir',
     role: '발트하임 황제의 마수종 늑대',
@@ -704,6 +731,7 @@ export const EDELHAFEN_DISTRICTS: EdelhafenDistrict[] = [
       '고아와 부랑자 다수 밀집 지역',
       '치안 불량, 크고 작은 범죄와 불법 거래 시장 형성',
     ],
+    defaultImage: ASSETS.districtSlums,
     accentColor: '#594D43',
     emblem: 'slum',
   },
@@ -720,6 +748,7 @@ export const EDELHAFEN_DISTRICTS: EdelhafenDistrict[] = [
       '대형 선박이 정박하는 항구와 화물 창고',
       '다문화 상단과 각종 사치품·수입품 상점 밀집',
     ],
+    defaultImage: ASSETS.districtCommercial,
     accentColor: '#3D636C',
     emblem: 'harbor',
   },
@@ -733,6 +762,7 @@ export const EDELHAFEN_DISTRICTS: EdelhafenDistrict[] = [
     summary:
       '바다를 굽어보는 외진 서쪽 절벽 위에 자리 잡아 야간에는 인적이 드물며, 소수의 수녀와 신부만 거주한다. 이 곳에서 사랑하는 이와 결혼하면 평생 행복해진다는 전승이 내려온다.',
     details: ['야간 항로를 밝히는 서부 해안 등대'],
+    defaultImage: ASSETS.districtCathedral,
     accentColor: '#5B6268',
     emblem: 'lighthouse',
   },
@@ -750,6 +780,7 @@ export const EDELHAFEN_DISTRICTS: EdelhafenDistrict[] = [
       '정적과 절제가 깃든 회랑과 중정',
       '수도 북서부 성곽과 맞닿은 고요한 구역',
     ],
+    defaultImage: ASSETS.districtMonastery,
     accentColor: '#2E5673',
     emblem: 'monastery',
   },
@@ -766,6 +797,7 @@ export const EDELHAFEN_DISTRICTS: EdelhafenDistrict[] = [
       '정돈된 돌길과 장미를 가꾼 저택 밀집 지역',
       '관료, 귀족, 부유한 상인 계층의 주 거주지',
     ],
+    defaultImage: ASSETS.districtResidential,
     accentColor: '#8B5642',
     emblem: 'villa',
   },
@@ -825,7 +857,7 @@ export const VALESIA_REGIONS: EmpireRegion[] = [
     nameEn: 'Northern Frontier',
     overview:
       '발레시아 북부는 수도에서 마차로 2주 정도 소요되며, 농경이 어려워 주로 수렵과 채집으로 생계를 유지하는 혹한의 땅이다. 황실 내부에서는 북부 사건 이후 관련 언급을 기피하는 기류가 강하다.',
-    defaultMapImage: ASSETS.gazetteNorth,
+    defaultMapImage: ASSETS.regionNorth,
     places: [
       {
         id: 'north-brezno',
@@ -864,6 +896,7 @@ export const VALESIA_REGIONS: EmpireRegion[] = [
     nameEn: 'Erdelvelt',
     overview:
       '수도에서 마차로 1주 반 거리. 페르틸리스강을 끼고 펼쳐진 제국 최대 곡창지대로 식량의 70%를 담당하며 일자리와 인구가 풍부하다.',
+    defaultMapImage: ASSETS.regionEast,
     places: [
       {
         id: 'east-river',
@@ -902,6 +935,7 @@ export const VALESIA_REGIONS: EmpireRegion[] = [
     nameEn: 'Villaverde',
     overview:
       '수도에서 마차로 1주 거리. 향신료·희귀 목재·보석 등 황실 사치품 산지이자, 험준한 밀림과 맹수 탓에 탈출이 불가능한 천연의 감옥이다.',
+    defaultMapImage: ASSETS.regionSouth,
     places: [],
   },
 ];

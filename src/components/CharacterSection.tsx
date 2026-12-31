@@ -623,7 +623,7 @@ export function CharacterSection({
                 );
               }
 
-              const imgSrc = customImages[`char:${char.id}`];
+              const imgSrc = char.defaultImage ?? customImages[`char:${char.id}`];
               return (
                 <article
                   key={char.id}
@@ -707,7 +707,7 @@ export function CharacterSection({
                 showSecrets={showSecrets}
                 onUnlockSecrets={onUnlockSecrets}
                 onCloseSecrets={onCloseSecrets}
-                imageSrc={customImages[`char:${modalCharacter.id}`]}
+                imageSrc={modalCharacter.defaultImage ?? customImages[`char:${modalCharacter.id}`]}
               />
             </div>
           </div>

@@ -37,7 +37,7 @@ function CirclePortrait({
   onClick?: () => void;
 }) {
   const char = getChar(id);
-  const imgSrc = !isLocked ? customImages[`char:${id}`] : undefined;
+  const imgSrc = !isLocked ? (char?.defaultImage ?? customImages[`char:${id}`]) : undefined;
 
   return (
     <button
